@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poloche California</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61nK7G3p6o1E9Vd0QFQJA5g3" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="page-shell d-flex align-items-center justify-content-center min-vh-100 p-4">
+        <section class="card">
+            <h1>Poloche California</h1>
+
+
+
+            <div class="image-panel mb-4 text-center">
+                <button type="button" class="btn btn-link image-button p-0" data-bs-toggle="modal" data-bs-target="#productoModal" aria-label="Abrir imagen en grande">
+                    <img id="productoImagen" src="blanco.jpeg" alt="Poloche California" class="producto mx-auto" />
+                </button>
+            </div>
+
+            <div class="colores mb-4">
+                <button class="color blanco activo" data-color="Blanco" data-img="blanco.jpeg" data-desc="Blanco" title="Blanco"></button>
+                <button class="color negro" data-color="Negro" data-img="negro.jpeg" data-desc="Negro" title="Negro"></button>
+                <button class="color amarillo" data-color="Amarillo" data-img="amarillo.jpeg" data-desc="Amarillo" title="Amarillo"></button>
+                <button class="color rojo" data-color="Rojo" data-img="rojo.jpeg" data-desc="Rojo" title="Rojo"></button>
+            </div>
+
+            <p id="colorDescripcion" class="texto text-muted">Color seleccionado: Blanco</p>
+
+            <p class="precio">$130 USD</p>
+
+            <div class="mb-4 text-start">
+                <label for="selectTalla" class="form-label text-muted">Selecciona tu sizer</label>
+                <select id="selectTalla" class="form-select talla" aria-label="Selector de sizer">
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+            <div class="buy-box mt-3 p-2">
+                <button id="btnComprar" class="btn btn-buy w-100" type="button">
+                    <span class="buy-icon">🛒</span>
+                    <span class="buy-label">COMPRAR</span>
+                </button>
+                <div class="buy-info text-center text-muted mt-2"><span class="info-icon">ℹ️</span> Envío gratuito a todo el país</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="productoModal" tabindex="-1" aria-labelledby="productoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-sm-down">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0 d-flex justify-content-center align-items-center modal-body-custom">
+                    <img id="modalImagen" src="blanco.jpeg" alt="Poloche California" class="modal-product-image" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoA6V6Ce7m9L6aPZ81h1R6XSUe+8N1pDgC08R0R0yIjI2x+" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>

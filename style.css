@@ -1,0 +1,244 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#ececec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background: linear-gradient(135deg, rgba(38, 194, 255, 0.35), rgba(158, 85, 255, 0.33), rgba(255, 189, 74, 0.28));
+    background-size: 200% 200%;
+    filter: blur(40px);
+    animation: ola 40s ease-in-out infinite, colorShift 50s ease-in-out infinite;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.32), transparent 25%),
+                radial-gradient(circle at bottom right, rgba(255,255,255,0.18), transparent 20%);
+    pointer-events:none;
+}
+
+@keyframes ola{
+    0%, 100%{ transform: translateX(0) translateY(0) rotate(0deg); }
+    50%{ transform: translateX(-8%) translateY(3%) rotate(1.2deg); }
+}
+
+@keyframes colorShift{
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card{
+    width:450px;
+    background:white;
+    padding:30px;
+    border-radius:30px;
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.image-panel{
+    background:transparent;
+    padding:0;
+}
+
+.image-button{
+    background:transparent;
+    border:none;
+    padding:0;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.colores{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:32px auto 30px;
+}
+
+.color{
+    width:45px;
+    height:45px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.color:hover{
+    transform:scale(1.1);
+}
+
+.blanco{
+    background:white;
+    border:2px solid #ccc;
+}
+
+.negro{
+    background:black;
+}
+
+.amarillo{
+    background:#f4d81b;
+}
+
+.rojo{
+    background:#d74c4c;
+}
+
+.activo{
+    outline:4px solid royalblue;
+}
+
+.producto{
+    width:clamp(340px, 90%, 420px);
+    display:block;
+    margin:8px auto 16px;
+    object-fit:contain;
+    background:transparent;
+    border-radius:0;
+    box-shadow:none;
+    transition:transform .25s ease;
+}
+
+.precio{
+    color:#2f8f46;
+    font-size:45px;
+    margin:20px 0;
+}
+
+.texto{
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.talla{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:20px;
+}
+
+.btn-comprar{
+    margin-top:30px;
+    border:none;
+    background:white;
+    font-size:24px;
+    cursor:pointer;
+    letter-spacing:2px;
+}
+
+.btn-comprar:hover{
+    color:#2f8f46;
+}
+
+/* Buy box styling */
+.buy-box{
+    width:clamp(320px, 90%, 380px);
+    margin:0 auto;
+    background:transparent;
+    border-radius:14px;
+    padding:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.btn-comprar{
+    transition:background .25s ease, transform .15s ease;
+}
+
+.btn-comprar.success{
+    background:#16a34a !important;
+    border-color:#16a34a !important;
+    box-shadow:0 10px 30px rgba(16,185,129,0.12);
+}
+
+/* Premium pill-style buy button */
+
+.btn-buy{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    height:65px;
+    width:100%;
+    border-radius:30px;
+    background:#1F2937;
+    color:#ffffff;
+    font-weight:800;
+    font-size:1.06rem;
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 18px 40px rgba(15,23,42,0.18);
+}
+
+.btn-buy .buy-icon{
+    font-size:1.25rem;
+    line-height:1;
+}
+
+.btn-buy:hover{
+    transform:translateY(-4px);
+    background:#111827;
+    box-shadow:0 22px 48px rgba(2,6,23,0.22);
+}
+
+.btn-buy.success{
+    background:#16a34a !important;
+    border-color:#16a34a !important;
+}
+
+.buy-info{
+    color:#9ca3af;
+    font-size:0.95rem;
+}
+
+.modal-body-custom{
+    min-height:70vh;
+    background:rgba(249,250,251,0.95);
+}
+
+.modal-product-image{
+    width:auto;
+    max-width:85vw;
+    max-height:80vh;
+    object-fit:contain;
+    display:block;
+    background:transparent;
+    border-radius:0;
+    box-shadow:none;
+}
+
+@media (max-width: 576px) {
+    .card{
+        width:100%;
+    }
+
+    .color{
+        width:40px;
+        height:40px;
+    }
+}
